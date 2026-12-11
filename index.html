@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"> </script> 
+  
+  <title>Frontend Mentor | Contact form</title>
+  
+</head>
+
+<body>
+  
+  <main>
+    <h1>Contact Us</h1>
+    <form id="form" novalidate>
+      
+      <fieldset class="name-group">
+        <label for="first-name" aria-required="true">First Name *</label>
+        <label for="last-name">Last Name *</label>
+        <input type="text" name="first-name" id="first-name" aria-describedby="first-name-error" placeholder="John" required>
+        <input type="text" name="last-name" id="last-name" aria-describedby="last-name-error" placeholder="Doe" required>
+        <span id="first-name-error" class="error-message">This field is required</span>
+        <span id="last-name-error" class="error-message">This field is required</span>
+      </fieldset>
+      
+      <label for="email-address" class="email-label">Email Address *</label>
+      <input type="email" name="email-address" id="email-address" aria-describedby="email-address-error" required>
+      <span id="email-address-error" class="error-message">This field is required</span>
+      
+      <fieldset class="query-type">
+        <legend><span>Query Type *</span></legend>
+        <ul>
+          <li tabindex="0"><input type="radio" name="typeOf" id="general" aria-describedby="query-type-error" required>
+            <label for="general">General Enquiry</label>
+            
+          </li>
+          <li tabindex="0"><input type="radio" name="typeOf" id="support" aria-describedby="query-type-error">
+            <label for="support">Support Request</label>
+          </li>
+
+        </ul>
+        <span id="query-type-error" class="error-message">Please select a query type</span>
+      </fieldset>
+      <label for="message">Message *</label>
+      <textarea name="message" id="message" aria-describedby="message-error" tabindex="0" required></textarea>
+      <span id="message-error" class="error-message">This field is required</span>
+      
+      <fieldset class="consent-box">
+        <input type="checkbox" name="consent" id="consent" aria-describedby="consent-error" required><label for="consent">I consent to being contacted by the team *</label>
+        <span id="consent-error" class="error-message">To submit this form, please consent to being contacted</span>
+      </fieldset>
+      
+      <button type="submit" class="submit" command="show-modal" commandfor="success-box">Submit</button>
+    </form>
+    
+    <dialog id="success-box">
+      <div>
+        <img src="assets/images/icon-success-check.svg" alt="" />
+        <p>Message Sent!</p>
+      </div>
+      <p>Thanks for completing the form. We'll be in touch soon!</p>
+    </dialog>
+  </main>
+  
+  
+</body>
+
+</html>
